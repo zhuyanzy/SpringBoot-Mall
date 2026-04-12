@@ -1,0 +1,17 @@
+com\example\demodeal\service\impl\UserServiceImpl.class
+com\example\demodeal\service\search\GoodsIndexKey.class
+com\example\demodeal\domain\Result.class
+com\example\demodeal\security\config\OAuth2ResourceServerConfig.class
+com\example\demodeal\service\UserService.class
+com\example\demodeal\security\config\OAuth2AuthenticationServerConfig.class
+com\example\demodeal\service\OrderItemService.class
+com\example\demodeal\controller\UserController.class
+com\example\demodeal\security\config\SecurityCoreConfig.class
+META-INF\spring-configuration-metadata.json
+com\example\demodeal\repository\GoodsRepository.class
+com\example\demodeal\domain\Goods.class
+com\example\demodeal\repository\UserRepository.class
+com\example\demodeal\service\impl\SearchServiceImpl.class
+com\example\demodeal\service\search\GoodsIndexMessage.class
+com\example\demodeal\service\SearchService.class
+com\example\demodeal\domain\User.class

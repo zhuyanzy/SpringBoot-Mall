@@ -1,0 +1,17 @@
+{
+  "hints": [],
+  "groups": [
+    {
+      "sourceType": "com.example.demodeal.security.property.SecurityProperties",
+      "name": "mall.security",
+      "type": "com.example.demodeal.security.property.SecurityProperties"
+    }
+  ],
+  "properties": [
+    {
+      "sourceType": "com.example.demodeal.security.property.SecurityProperties",
+      "name": "mall.security.oauth2",
+      "type": "com.example.demodeal.security.property.OAuth2ClientProperties"
+    }
+  ]
+}
