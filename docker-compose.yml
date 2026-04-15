@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # Spring Boot 应用服务
+  mall-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mall-api:latest
+    container_name: mall-api
+    ports:
+      - "8080:8080"
+    environment:
+      # JVM 参数配置
+      - JAVA_OPTS=-Xmx512m -Xms256m -XX:+UseG1GC -XX:MaxGCPauseMillis=200
+      # 时区设置
+      - TZ=Asia/Shanghai
+      # 应用配置（可根据需要覆盖 application.properties）
+      - SERVER_PORT=8080
+      - SPRING_PROFILES_ACTIVE=prod
+    volumes:
+      # 日志挂载（可选）
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - mall-network
+    # 资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    # 健康检查
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  mall-network:
+    driver: bridge
